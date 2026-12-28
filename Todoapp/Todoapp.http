@@ -1,6 +1,28 @@
 @Todoapp_HostAddress = http://localhost:5070
 
-GET {{Todoapp_HostAddress}}/weatherforecast/
+### Bütün tapşırıqlar
+GET {{Todoapp_HostAddress}}/todos
 Accept: application/json
 
-###
+### Yeni tapşırıq əlavə et
+POST {{Todoapp_HostAddress}}/todos
+Content-Type: application/json
+
+{
+  "title": "Task 1"
+}
+
+### ID ilə tapşırıq
+GET {{Todoapp_HostAddress}}/todos/1
+Accept: application/json
+
+### Olmayan ID (404)
+GET {{Todoapp_HostAddress}}/todos/99
+
+### Boş title (400)
+POST {{Todoapp_HostAddress}}/todos
+Content-Type: application/json
+
+{
+  "title": ""
+}
